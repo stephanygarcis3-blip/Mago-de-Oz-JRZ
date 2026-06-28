@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Boletos - Don Boletón</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px 10px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        /* Contenedor del Carrusel */
+        .carousel-wrapper {
+            position: relative;
+        }
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        /* Ocultar barra de scroll */
+        .carousel::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .slide {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+            box-sizing: border-box;
+            background: #fff;
+            position: relative;
+        }
+        /* Estilo de las imágenes de los boletos */
+        .ticket-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Enlaces superpuestos transparentes sobre el botón nativo de la imagen */
+        .wallet-link {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 11.5%; /* Posición exacta sobre el botón negro "Agrega a tu Wallet" de tus imágenes */
+            width: 55%;
+            height: 5%;
+            background: rgba(0, 0, 0, 0); /* Totalmente transparente */
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        /* Indicadores (Circulitos abajo) */
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            transition: background-color 0.3s;
+        }
+        .dot.active {
+            background-color: #d12026; /* Rojo Don Boletón */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="carousel-wrapper">
+        <div class="carousel" id="ticket-carousel">
+            
+            <div class="slide" id="boleto-terraza2-asiento1">
+                <img src="https://i.ibb.co/JRmYLwjw/BOLETO-ELECTR-NICO-20260627-180934-0000.png" alt="Boleto Terrazas 2 Fila MA-1 Asiento 1" class="ticket-img">
+                <a href="https://pay.google.com/gp/v/save/eyJhbGciOiJSUzI1NiIsImtpZCI6IjdhZTQ1OGY1Y2M3N2MwZDRjYzNmOWYwMmRiYmEwOTY4YTg2MjE1ZDkiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJnb29nbGUiLCJpYXQiOjE3ODI2MDYzMzgsImlzcyI6IndhbGxldC1wYXNzZXMtc2hhcmluZ0BzeXN0ZW0uZ3NlcnZpY2VhY2NvdW50LmNvbSIsInR5cCI6InNhdmV0b2dvb2dsZXBheSIsInBheWxvYWQiOnsiZXZlbnRUaWNrZXRPYmplY3RzIjpbeyJjbGFzc0lkIjoiMzM1MzEwNjU0ODcwNzczNzQ0MS5iOTA4NTJkNWE1Mjc0MWU0YjIyODQwMTg0ZjFkOWU3ZjYzMGNhZjk3ZXV6YWpibXBva3BoaGZsNGN6dmYiLCJpZCI6IjMzNTMxMDY1NDg3MDc3Mzc0NDEuNTE4OTM0MjM4MzJiNzU4NTMxZjIwZjZhYTRlNTA0NDf1YmFiYmM5MjYxY2U2a2JobDJkenZ4c3B6bXZ2In1dfX0.IsNRxIOxjY8aea-llLuIz8k6f5XxhUgIqWORlcNxJoNg9MmGOp4wGl10GE6oBjGLzC15Vz5sTT2yZ1rrj4jccEBxxnOxH6NfC6Z2a2-R2QKRcECxBnjslAVQCjHhgfS9tJha4cKt2B5W_WcwQi2Ld6vxutf1OFmyC9YfbA7B4JmqVElIromXH9PiTCT-vqxaWxV42i0SP8Xx11AsznCKSEyhysKosaw9t_nREg8vyonblrefxIix4iG5_lVA1ky25Xnl05YmBqR-RAyccBk3AeZ8Bi-YtZS4CP3XO0dWZEiFhd24lsUhXW7dIoy7Twh1RLC48BUhUXpO2SLnywj-Ug" target="_blank" class="wallet-link" title="Agregar Terrazas 2 Fila MA-1 Asiento 1 a tu Wallet"></a>
+            </div>
+
+            <div class="slide" id="boleto-terraza2-asiento2">
+                <img src="https://i.ibb.co/m5WTGYwK/BOLETO-ELECTR-NICO-20260627-181005-0000.png" alt="Boleto Terrazas 2 Fila MA-1 Asiento 2" class="ticket-img">
+                <a href="https://pay.google.com/gp/v/save/eyJhbGciOiJSUzI1NiIsImtpZCI6IjdhZTQ1OGY1Y2M3N2MwZDRjYzNmOWYwMmRiYmEwOTY4YTg2MjE1ZDkiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiJnb29nbGUiLCJpYXQiOjE3ODI2MDYzMjgsImlzcyI6IndhbGxldC1wYXNzZXMtc2hhcmluZ0BzeXN0ZW0uZ3NlcnZpY2VhY2NvdW50LmNvbSIsInR5cCI6InNhdmV0b2dvb2dsZXBheSIsInBheWxvYWQiOnsiZXZlbnRUaWNrZXRPYmplY3RzIjpbeyJjbGFzc0lkIjoiMzM1MzEwNjU0ODcwNzczNzQ0MS5iOTA4NTJkNWE1Mjc0MWU0YjIyODQwMTg0ZjFkOWU3ZjYzMGNhZjk3eHh6MWFoZHN0ajI0ZmFsOTZsc2MiLCJpZCI6IjMzNTMxMDY1NDg3MDc3Mzc0NDEuNTMwZjFlYzM4YzcxZTU0OTJkZjBjZWJjZGM1MDMzZDc1ZWExYzUyNjV3NWYwcTA2bWd4NTQ4cWRlaGFsIn1dfX0.gggEwLmL7O4QtNH9iWD2FjeJ83d_U5ku0deJPIdC3HZ1KC6-9C7UyDtEoQADU3w4Pzg9x7y86GO_PUfcetfUCd5nE1Ch9MFLmMGsE52WKiN2FeBonImafNFfDe7akqEXmgy2a97bimKNUq4MKzS6lanXCq42jFN68XafMD11mLyJFawU4cYdbFiGGZDfpv-vt2lF-R_ZS-JJ3FPODeTDj9RyMHjlfmeEhj1noOKDiKo43Pv8qbl3AivxLGpnn2zUEyofMMS2dtvL7-78YQZrcTkvL1-tQ-M_KJRteeESY61LCqmQZdxugTg8kzlTLvfZq_cdRwsRulP5qZRe0jamxA" target="_blank" class="wallet-link" title="Agregar Terrazas 2 Fila MA-1 Asiento 2 a tu Wallet"></a>
+            </div>
+
+        </div>
+
+        <div class="dots-container">
+            <div class="dot active" id="dot-0"></div>
+            <div class="dot" id="dot-1"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const carousel = document.getElementById('ticket-carousel');
+    const dots = document.querySelectorAll('.dot');
+
+    carousel.addEventListener('scroll', () => {
+        const width = carousel.offsetWidth;
+        const scrollLeft = carousel.scrollLeft;
+        const activeIndex = Math.round(scrollLeft / width);
+        
+        dots.forEach((dot, index) => {
+            if (index === activeIndex) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
